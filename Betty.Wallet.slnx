@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Betty.Wallet.Application/Betty.Wallet.Application.csproj" />
+    <Project Path="src/Betty.Wallet.Domain/Betty.Wallet.Domain.csproj" />
+    <Project Path="src/Betty.Wallet.Infrastructure/Betty.Wallet.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Betty.Wallet.ConsoleApp/">
+    <Project Path="src/Betty.Wallet.ConsoleApp/Betty.Wallet.ConsoleApp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Betty.Wallet.Tests/Betty.Wallet.Tests.csproj" />
+  </Folder>
+</Solution>
