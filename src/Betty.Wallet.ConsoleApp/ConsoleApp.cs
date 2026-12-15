@@ -1,5 +1,6 @@
 using Betty.Wallet.Application;
 using Betty.Wallet.ConsoleApp.Commands;
+using Betty.Wallet.ConsoleApp.Input;
 using Betty.Wallet.Domain.Players;
 using Microsoft.Extensions.Logging;
 
@@ -10,8 +11,11 @@ public sealed class ConsoleApp(
     IConsole console,
     IWalletService wallet,
     IEnumerable<ICommand> commands,
+    IActionReader actions,
     ILogger<ConsoleApp> logger)
 {
+    private readonly IReadOnlyList<ICommand> _menu = commands.ToList();
+
     private readonly Dictionary<string, ICommand> _commands =
         commands.ToDictionary(command => command.Name, StringComparer.OrdinalIgnoreCase);
 
@@ -67,7 +71,7 @@ public sealed class ConsoleApp(
         while (flow == CommandFlow.Continue)
         {
             console.WriteLine("Please, submit action:");
-            var line = console.ReadLine();
+            var line = actions.ReadAction(_menu);
             if (line is null)
             {
                 return CommandFlow.Exit;
@@ -77,7 +81,7 @@ public sealed class ConsoleApp(
             if (parts.Length == 0 || !_commands.TryGetValue(parts[0], out var command))
             {
                 console.WriteLine("Unknown action. Available: " +
-                    string.Join(", ", _commands.Values.Select(c => c.Usage)));
+                    string.Join(", ", _menu.Select(c => c.Usage)));
             }
             else
             {

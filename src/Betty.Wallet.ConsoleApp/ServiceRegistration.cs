@@ -1,5 +1,6 @@
 using Betty.Wallet.Application;
 using Betty.Wallet.ConsoleApp.Commands;
+using Betty.Wallet.ConsoleApp.Input;
 using Betty.Wallet.Domain.Game;
 using Betty.Wallet.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -12,7 +13,7 @@ public static class ServiceRegistration
 {
     /// <summary>The composition root: the only place that knows the concrete implementations.</summary>
     public static IServiceCollection AddWallet(
-        this IServiceCollection services, IConfiguration configuration, string baseDirectory)
+        this IServiceCollection services, IConfiguration configuration, string baseDirectory, bool interactive = false)
     {
         var game = configuration.GetSection("Game").Get<GameOptions>()
             ?? throw new InvalidOperationException("The 'Game' configuration section is missing.");
@@ -47,6 +48,10 @@ public static class ServiceRegistration
         services.AddSingleton<ICommand, HistoryCommand>();
         services.AddSingleton<ICommand, LogoutCommand>();
         services.AddSingleton<ICommand, ExitCommand>();
+        services.AddSingleton<ITerminal, SystemTerminal>();
+        services.AddSingleton<IActionReader>(provider => interactive
+            ? new MenuActionReader(provider.GetRequiredService<ITerminal>())
+            : new LineActionReader(provider.GetRequiredService<IConsole>()));
         services.AddSingleton<ConsoleApp>();
 
         return services;

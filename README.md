@@ -10,7 +10,9 @@ Requires the .NET 10 SDK.
 dotnet run --project src/Betty.Wallet.ConsoleApp
 ```
 
-Enter a username (it is created with a $0.00 balance the first time), then use:
+Enter a username (it is created with a $0.00 balance the first time). Then pick an action with the arrow keys, or
+just start typing the command, as in the assignment's example. Choosing an action that needs an amount leaves the
+cursor ready to type it; Esc goes back to the menu. With redirected input there is no menu, only typed commands.
 
 | Command | What it does |
 |---|---|

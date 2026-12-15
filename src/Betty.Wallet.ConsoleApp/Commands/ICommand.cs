@@ -17,5 +17,8 @@ public interface ICommand
     /// <summary>How the command is typed, e.g. "deposit &lt;amount&gt;".</summary>
     string Usage { get; }
 
+    /// <summary>Whether the command line needs an amount after the name.</summary>
+    bool NeedsAmount => false;
+
     CommandFlow Execute(Username player, IReadOnlyList<string> arguments);
 }

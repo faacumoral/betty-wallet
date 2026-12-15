@@ -10,6 +10,8 @@ public abstract class AmountCommand(IConsole console) : ICommand
 
     public string Usage => $"{Name} <amount>";
 
+    public bool NeedsAmount => true;
+
     public CommandFlow Execute(Username player, IReadOnlyList<string> arguments)
     {
         if (arguments.Count == 1 && Money.TryParse(arguments[0], out var amount))

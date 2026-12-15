@@ -25,7 +25,8 @@ internal static class Program
 
             using var services = new ServiceCollection()
                 .AddLogging(logging => logging.AddSerilog())
-                .AddWallet(configuration, baseDirectory)
+                .AddWallet(configuration, baseDirectory,
+                    interactive: !Console.IsInputRedirected && !Console.IsOutputRedirected)
                 .BuildServiceProvider();
 
             services.GetRequiredService<ConsoleApp>().Run();
