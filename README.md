@@ -80,6 +80,23 @@ not someone who reads the key, and it cannot detect an old copy of the database 
 wallet would live on a server the player cannot touch, with authentication, an idempotency key per request (so a
 retried bet is not charged twice), an append-only ledger and responsible-gaming limits.
 
+## Pending
+
+Things deliberately left out, and what would trigger doing them.
+
+- **Pay table with a real house edge.** The current table returns about 120% to the player (see the RTP section), which
+  follows the assignment's wording and example but would lose money in production. A real game needs lower
+  multipliers or different weights, tuned to a target RTP below 100%. It is only a change in `appsettings.json`, and
+  the million-round test would be updated to the new target.
+- **Entity Framework Core instead of raw SQL.** The storage uses `Microsoft.Data.Sqlite` and hand-written SQL because
+  the schema is two tables, the transaction and the version check need exact control, and EF would add migrations and a
+  `DbContext` for very little. If the schema or the number of queries grows, EF Core becomes worth it: the change is
+  limited to `SqliteWalletStore`, since the rest of the application only knows `IWalletStore`, and the version check
+  would become a concurrency token.
+- **A more robust concurrency mechanism.** Today two sessions of the same player are handled with optimistic
+  concurrency: each write checks the account version and the loser is told to retry. That is enough for this scope,
+  but if the project grows a sturdier mechanism could be worked on.
+
 ## Files at run time
 
 Next to the built binaries: `data/wallet.db`, `data/signing.key` (generated on first run) and `logs/`.
